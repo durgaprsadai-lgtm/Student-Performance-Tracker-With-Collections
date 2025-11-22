@@ -1,0 +1,60 @@
+﻿@model StudentPerformanceWeb.Models.Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<div class="text-center my-4">
+    <h1 class="fw-bold text-success">🧑‍🎓 Add New Student</h1>
+    <p class="text-muted">Fill in the details below to add a student record</p>
+</div>
+
+<div class="card card-shadow" style="max-width: 900px; margin: 0 auto;">
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="ID" class="form-label fw-bold">Student ID</label>
+                <input asp-for="ID" class="form-control" placeholder="Enter ID" />
+                <span asp-validation-for="ID" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Name" class="form-label fw-bold">Name</label>
+                <input asp-for="Name" class="form-control" placeholder="Enter Name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="MathMarks" class="form-label fw-bold">Math Marks</label>
+                <input asp-for="MathMarks" class="form-control" placeholder="0-100" />
+                <span asp-validation-for="MathMarks" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="ScienceMarks" class="form-label fw-bold">Science Marks</label>
+                <input asp-for="ScienceMarks" class="form-control" placeholder="0-100" />
+                <span asp-validation-for="ScienceMarks" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="EnglishMarks" class="form-label fw-bold">English Marks</label>
+                <input asp-for="EnglishMarks" class="form-control" placeholder="0-100" />
+                <span asp-validation-for="EnglishMarks" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 text-center mt-3">
+                <button type="submit" class="btn btn-primary px-4">✅ Submit</button>
+                <a asp-action="Index" class="btn btn-secondary px-4">🔙 Back to List</a>
+            </div>
+        </form>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger mt-3">@TempData["Error"]</div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

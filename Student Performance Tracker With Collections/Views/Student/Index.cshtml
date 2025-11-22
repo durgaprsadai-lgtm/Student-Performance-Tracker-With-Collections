@@ -1,0 +1,50 @@
+﻿@model List<StudentPerformanceWeb.Models.Student>
+
+@{
+    ViewData["Title"] = "Student List";
+
+    // Build the summary here so 'sb' is in scope for all later markup
+    var sb = new System.Text.StringBuilder();
+
+    if (Model != null && Model.Count > 0)
+    {
+        // while loop
+        int w = 0;
+        while (w < Model.Count)
+        {
+            sb.AppendLine($"{Model[w].Name}: {Model[w].GetGrade()}");
+            w++;
+        }
+
+        // do-while loop (append first student once)
+        int d = 0;
+        do
+        {
+            sb.AppendLine($"First Student: {Model[0].Name}");
+            d++;
+        } while (d < 1);
+
+        // foreach loop
+        foreach (var s in Model)
+        {
+            sb.AppendLine($"{s.Name} remark: {s.GetRemarks()}");
+        }
+    }
+}
+<!-- rest of your markup follows -->
+<div class="text-center my-4">
+    <h1 class="fw-bold text-primary">📋 Student Performance Tracker</h1>
+    <p class="text-muted">Manage students, calculate grades, and view performance</p>
+    @* TempData messages ... *@
+</div>
+
+@* ... table and other UI ... *@
+
+<div class="card card-shadow mt-3">
+    <div class="card-header bg-light">
+        <strong>Loop Summary</strong>
+    </div>
+    <div class="card-body">
+        <pre class="mb-0">@sb.ToString()</pre>
+    </div>
+</div>
